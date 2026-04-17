@@ -1,0 +1,14 @@
+streamlit
+pandas
+yfinance
+plotly
+finta
+python-dotenv
+langchain-google-genai
+langchain-core
+pymongo[srv]
+requests
+certifi 
+scikit-learn
+numpy
+pymongo
