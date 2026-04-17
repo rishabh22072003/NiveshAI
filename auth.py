@@ -588,13 +588,26 @@ def is_authenticated() -> bool:
     return st.session_state[_KEY_AUTHENTICATED]
 
 
+# def logout():
+#     # _clear_session_cookie()
+#     for k in [_KEY_AUTHENTICATED, _KEY_USER, _KEY_OTP,
+#                _KEY_OTP_SENT_AT, _KEY_PHONE, _KEY_EMAIL,
+#                _KEY_STEP, _KEY_METHOD]:
+#         if k in st.session_state:
+#             del st.session_state[k]
+#     st.rerun()
 def logout():
-    # _clear_session_cookie()
+    # 🧹 Clear session
     for k in [_KEY_AUTHENTICATED, _KEY_USER, _KEY_OTP,
                _KEY_OTP_SENT_AT, _KEY_PHONE, _KEY_EMAIL,
                _KEY_STEP, _KEY_METHOD]:
         if k in st.session_state:
             del st.session_state[k]
+
+    # 🔥 IMPORTANT: clear URL auth (main fix)
+    if "auth" in st.query_params:
+        del st.query_params["auth"]
+
     st.rerun()
 
 
